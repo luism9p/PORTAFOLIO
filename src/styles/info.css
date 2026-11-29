@@ -1,0 +1,48 @@
+/* ───────── Páginas informativas (envíos y cambios, privacidad) ─────────
+   Se aplica solo con <body class="info">. Usa los tokens de global.css. */
+
+/* Header fijo y sólido: no hay hero debajo */
+.info .site-header--solid {
+  margin-bottom: 0; background: var(--cream);
+  border-bottom: 1px solid rgba(30, 30, 30, .1);
+}
+
+.info__main { padding: clamp(40px, 5vw, 88px) var(--gutter) clamp(24px, 3vw, 48px); }
+.info__page { max-width: 760px; margin: 0 auto; }
+
+.info__head { margin-bottom: clamp(28px, 3vw, 44px); }
+.info__kicker { font-size: 14px; font-weight: 500; letter-spacing: 0.01em; text-transform: uppercase; color: var(--muted); }
+.info__title { margin-top: 10px; font-size: clamp(36px, 4.4vw, 60px); font-weight: 500; line-height: 1; letter-spacing: -0.03em; }
+.info__title .serif { font-size: 1.08em; }
+.info__lead { margin-top: 18px; max-width: 34em; font-size: clamp(17px, 1.3vw, 20px); line-height: 1.4; letter-spacing: -0.01em; }
+
+.info__card {
+  padding: clamp(22px, 2.6vw, 36px); background: var(--card); border-radius: var(--radius-xl);
+}
+.info__card + .info__card { margin-top: var(--gap); }
+.info__card h2 { font-size: clamp(20px, 1.7vw, 24px); font-weight: 500; line-height: 1.15; letter-spacing: -0.02em; }
+.info__card h3 { margin-top: 22px; font-size: 16px; font-weight: 600; letter-spacing: -0.01em; }
+.info__card p, .info__card li { font-size: 16px; line-height: 1.5; letter-spacing: -0.005em; }
+.info__card h2 + p, .info__card h2 + ul, .info__card h3 + p, .info__card h3 + ul { margin-top: 10px; }
+.info__card p + p, .info__card ul + p, .info__card p + ul { margin-top: 12px; }
+.info__card ul { padding-left: 1.2em; list-style: disc; }
+.info__card li + li { margin-top: 6px; }
+.info__card li::marker { color: var(--orange); }
+.info__card a:not(.btn) { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.info__card a:not(.btn):hover { text-decoration-color: var(--orange); }
+.info__card code { font-size: .92em; padding: 1px 5px; border-radius: 4px; background: var(--cream); }
+.info__card .btn { margin-top: 18px; height: 48px; padding: 0 18px; font-size: 15px; }
+.info__card .btn:focus-visible { outline-color: var(--orange); outline-offset: 3px; }
+
+/* Tarjeta destacada: la vía de consulta por WhatsApp */
+.info__card--accent { border-left: 4px solid var(--orange); }
+
+/* Texto solo para lectores de pantalla */
+.info .visually-hidden {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+@media (max-width: 899px) {
+  .info__card { border-radius: 20px; }
+}

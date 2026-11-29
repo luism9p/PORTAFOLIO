@@ -1,0 +1,71 @@
+---
+import '../styles/global.css';
+import '../styles/info.css';
+import Base from '../layouts/Base.astro';
+import Announcement from '../components/Announcement.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import WhatsAppButton from '../components/WhatsAppButton.astro';
+import { waLink } from '../lib/links';
+
+// Solo se afirma lo que ya está confirmado en el sitio (ProductAccordions, Announcement, products.json → marca).
+// TODO (dueño): confirmar antes de publicar condiciones concretas de:
+//   - plazos de producción y de entrega (en products.json la pregunta "¿cuánto demora mi pedido?" sigue sin respuesta),
+//   - transportistas o agencias y tarifas por destino,
+//   - cambios y devoluciones: si se aceptan, plazo para pedirlos, estado del producto, quién paga el envío de vuelta,
+//   - qué pasa si la pieza llega dañada (plazo para avisar, evidencia que se pide, reposición o reembolso),
+//   - si los diseños a medida o en otro color tienen condiciones distintas.
+const envioHref = waLink('Hola FlowHive, quiero consultar el costo y el tiempo de envío a mi ciudad');
+const cambiosHref = waLink('Hola FlowHive, quiero consultar sobre cambios y devoluciones');
+---
+<Base
+  title="Envíos y cambios | FlowHive"
+  description="Cómo funcionan los envíos de FlowHive a todo el Perú y cómo consultar por WhatsApp el costo, el tiempo de entrega y los cambios de tu pedido."
+  bodyClass="info"
+>
+  <Announcement />
+  <Header solid mensaje="Hola FlowHive, quiero consultar sobre envíos y cambios" />
+  <main class="info__main">
+    <article class="info__page">
+      <header class="info__head">
+        <p class="info__kicker">Oficial</p>
+        <h1 class="info__title">Envíos y <span class="serif">cambios</span></h1>
+        <p class="info__lead">Cada pieza se diseña e imprime a pedido en nuestro taller de Lobitos, en la costa norte del Perú. Antes de confirmar tu compra coordinamos contigo por WhatsApp todo lo que necesitas saber.</p>
+      </header>
+
+      <section class="info__card" aria-labelledby="envios">
+        <h2 id="envios">Envíos a todo el Perú</h2>
+        <p>Enviamos a todo el Perú. El costo y el tiempo de entrega dependen de tu ciudad, así que te los confirmamos por WhatsApp antes de cerrar tu pedido.</p>
+        <ul>
+          <li>Cuéntanos qué pieza quieres y a qué ciudad va.</li>
+          <li>Te respondemos con el costo y el tiempo estimado para tu destino.</li>
+          <li>Con eso confirmas tu pedido y lo preparamos.</li>
+        </ul>
+        {envioHref && (
+          <a class="btn btn--dark" href={envioHref} data-wa-ubicacion="envios" target="_blank" rel="noopener">
+            Consultar envío a mi ciudad<span class="visually-hidden"> (abre WhatsApp en una pestaña nueva)</span>
+          </a>
+        )}
+      </section>
+
+      <section class="info__card" aria-labelledby="piezas">
+        <h2 id="piezas">Sobre tu pieza</h2>
+        <p>Nuestras piezas están impresas en 3D, capa por capa. Las medidas de cada producto son aproximadas: puede haber pequeñas variaciones entre una pieza y otra.</p>
+        <p>Están hechas en PLA, que se deforma con el calor. Al recibirla, evita dejarla al sol directo o cerca de fuentes de calor, y límpiala con un paño seco o un pincel suave, sin agua ni alcohol.</p>
+      </section>
+
+      <section class="info__card info__card--accent" aria-labelledby="cambios">
+        <h2 id="cambios">Cambios y devoluciones</h2>
+        <p>Si tienes dudas sobre cambios o devoluciones, o algo no está como esperabas al recibir tu pedido, escríbenos por WhatsApp. Te contamos las condiciones vigentes y vemos tu caso.</p>
+        <p>Te recomendamos consultarlo antes de confirmar tu compra, sobre todo si se trata de un diseño a medida o en un color especial.</p>
+        {cambiosHref && (
+          <a class="btn btn--dark" href={cambiosHref} data-wa-ubicacion="cambios" target="_blank" rel="noopener">
+            Consultar sobre cambios<span class="visually-hidden"> (abre WhatsApp en una pestaña nueva)</span>
+          </a>
+        )}
+      </section>
+    </article>
+  </main>
+  <Footer base="/" />
+  <WhatsAppButton />
+</Base>
