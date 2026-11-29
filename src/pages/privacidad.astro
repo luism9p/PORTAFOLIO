@@ -1,0 +1,104 @@
+---
+import '../styles/global.css';
+import '../styles/info.css';
+import Base from '../layouts/Base.astro';
+import Announcement from '../components/Announcement.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import WhatsAppButton from '../components/WhatsAppButton.astro';
+import { waLink } from '../lib/links';
+
+// Esta página describe solo lo que se puede verificar en el código:
+//   - Base.astro: Vercel Web Analytics (siempre, sin cookies) y fuentes de Fontshare y Google Fonts.
+//   - Consent.astro + src/scripts/analytics.ts: GA4, Clarity y píxel de Meta, solo con consentimiento
+//     y solo si su ID está en las variables de entorno. Se leen igual que en Consent.astro, así que la lista
+//     coincide con lo que carga cada build.
+// TODO (dueño): confirmar antes de publicar
+//   - responsable del tratamiento: nombre o razón social, RUC/DNI, domicilio y un canal formal (correo) para ejercer derechos,
+//   - marco legal aplicable y cómo atender solicitudes de acceso, rectificación, cancelación u oposición,
+//   - cuánto tiempo se conservan los chats de WhatsApp y los datos de pedidos, y con quién se comparten (p. ej. el transportista),
+//   - fecha de "última actualización" de esta política,
+//   - si se quiere un botón para cambiar la elección de cookies (hoy no existe; solo borrando los datos del sitio).
+const gaId = import.meta.env.PUBLIC_GA_ID ?? '';
+const clarityId = import.meta.env.PUBLIC_CLARITY_ID ?? '';
+const metaId = import.meta.env.PUBLIC_META_PIXEL_ID ?? '';
+const hasConsentTools = Boolean(gaId || clarityId || metaId);
+const consultaHref = waLink('Hola FlowHive, tengo una consulta sobre mis datos personales');
+---
+<Base
+  title="Privacidad | FlowHive"
+  description="Qué datos usa la tienda de FlowHive, qué herramientas de medición y cookies carga, cuándo lo hace y cómo consultarnos sobre tus datos."
+  bodyClass="info"
+>
+  <Announcement />
+  <Header solid mensaje="Hola FlowHive, tengo una consulta sobre privacidad" />
+  <main class="info__main">
+    <article class="info__page">
+      <header class="info__head">
+        <p class="info__kicker">Oficial</p>
+        <h1 class="info__title">Privacidad</h1>
+        <p class="info__lead">Te contamos qué información pasa por esta web, para qué la usamos y qué puedes decidir tú.</p>
+      </header>
+
+      <section class="info__card" aria-labelledby="datos">
+        <h2 id="datos">Qué datos te pedimos</h2>
+        <p>Esta web no tiene formularios, cuentas de usuario ni pagos en línea: no te pide tu nombre, correo, dirección ni datos de tarjeta.</p>
+        <p>Los pedidos y las consultas se hacen por WhatsApp. Al tocar un botón de WhatsApp se abre la app con un mensaje ya escrito (por ejemplo, el nombre del producto que te interesa). Lo que nos escribas ahí lo usamos para responderte y coordinar tu pedido. WhatsApp es un servicio de Meta y se rige por sus propias condiciones y política de privacidad.</p>
+      </section>
+
+      <section class="info__card" aria-labelledby="medicion">
+        <h2 id="medicion">Medición de visitas sin cookies</h2>
+        <p>Usamos Vercel Web Analytics para saber cuántas visitas recibe la tienda y qué páginas se ven. Se carga en todas las páginas y no usa cookies.</p>
+      </section>
+
+      <section class="info__card" aria-labelledby="cookies">
+        <h2 id="cookies">Cookies, solo si aceptas</h2>
+        {hasConsentTools ? (
+          <>
+            <p>Al entrar por primera vez verás un aviso de cookies. Las siguientes herramientas no se cargan hasta que tocas «Aceptar»; si tocas «Rechazar», no se cargan y recordamos tu elección.</p>
+            <ul>
+              {gaId && <li><strong>Google Analytics 4</strong>: mide cómo se usa la tienda. Lo configuramos con el almacenamiento publicitario desactivado.</li>}
+              {clarityId && <li><strong>Microsoft Clarity</strong>: muestra cómo se navega por las páginas (por ejemplo, dónde se hace clic y hasta dónde se baja), para mejorar el diseño.</li>}
+              {metaId && <li><strong>Píxel de Meta</strong>: mide las visitas y los contactos que llegan desde nuestra publicidad en Instagram o Facebook.</li>}
+            </ul>
+            <h3>Qué registramos con tu permiso</h3>
+            <ul>
+              <li>Cuando tocas un enlace de WhatsApp: en qué parte de la web estaba y, si estabas en una ficha, qué producto.</li>
+              <li>Cuando muestras interés en una tarjeta de producto o abres una colección: qué producto o colección era.</li>
+              {metaId && <li>En Meta, además, cada página que se carga.</li>}
+            </ul>
+          </>
+        ) : (
+          <p>Hoy la tienda no carga herramientas de medición o publicidad que usen cookies. Si en el futuro las usamos, te pediremos permiso antes con un aviso y lo explicaremos en esta página.</p>
+        )}
+      </section>
+
+      <section class="info__card" aria-labelledby="navegador">
+        <h2 id="navegador">Lo que se guarda en tu navegador</h2>
+        <p>Guardamos en tu navegador si aceptaste o rechazaste las cookies, para no volver a preguntarte en cada visita. Si aceptaste, también se recuerda durante la pestaña qué productos ya se registraron, para no contar dos veces el mismo.</p>
+        <p>Para cambiar tu decisión, borra los datos de este sitio desde la configuración de tu navegador: el aviso volverá a aparecer en tu próxima visita.</p>
+      </section>
+
+      <section class="info__card" aria-labelledby="terceros">
+        <h2 id="terceros">Otros servicios que usa la web</h2>
+        <ul>
+          <li>La web está alojada en Vercel.</li>
+          <li>Las tipografías se descargan de Fontshare y Google Fonts, así que tu navegador se conecta con esos servicios al abrir cualquier página.</li>
+          <li>Los enlaces a Instagram y WhatsApp te llevan a esos servicios, que tienen sus propias políticas de privacidad.</li>
+        </ul>
+      </section>
+
+      <section class="info__card info__card--accent" aria-labelledby="consultas">
+        <h2 id="consultas">¿Dudas sobre tus datos?</h2>
+        <p>Si tienes preguntas sobre los datos que nos compartiste o sobre esta página, escríbenos por WhatsApp.</p>
+        {consultaHref && (
+          <a class="btn btn--dark" href={consultaHref} data-wa-ubicacion="privacidad" target="_blank" rel="noopener">
+            Consultar por WhatsApp<span class="visually-hidden"> (abre WhatsApp en una pestaña nueva)</span>
+          </a>
+        )}
+      </section>
+    </article>
+  </main>
+  <Footer base="/" />
+  <WhatsAppButton />
+</Base>
